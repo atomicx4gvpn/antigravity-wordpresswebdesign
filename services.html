@@ -4,18 +4,102 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>خدمات ما | ارگانیکلی</title>
-  <meta name="description" content="خدمات دیجیتال مارکتینگ ارگانیکلی: سئو و بهینه‌سازی، تبلیغات گوگل، طراحی وب‌سایت وردپرسی، تبلیغات کلیکی، اتوماسیون و هوش مصنوعی.">
+  <meta name="description" content="خدمات جامع دیجیتال مارکتینگ ارگانیکلی شامل سئو، تبلیغات گوگل، طراحی وب‌سایت وردپرسی و اتوماسیون.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Service Tabs Custom CSS */
+    .service-tabs {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-bottom: 60px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 12px 24px;
+      border-radius: 50px;
+      background: var(--brand-white);
+      color: var(--brand-gray);
+      border: 1px solid var(--border-light);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--brand-primary);
+      color: var(--brand-white);
+      border-color: var(--brand-primary);
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+    .tab-content.active {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .service-detail-card {
+      background: var(--brand-white);
+      border-radius: 24px;
+      padding: 60px;
+      border: 1px solid var(--border-light);
+      display: flex;
+      gap: 60px;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .service-info { flex: 1; }
+    .service-visual { flex: 1; min-height: 350px; background: var(--bg-main); border-radius: 20px; display: flex; align-items: center; justify-content: center; }
+    .service-visual svg { width: 120px; height: 120px; stroke: var(--brand-secondary); fill: none; stroke-width: 1; }
+    
+    .feature-list {
+      margin: 32px 0;
+    }
+    .feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      color: var(--brand-dark);
+      font-size: 1.05rem;
+    }
+    .feature-list li svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--brand-primary);
+      background: var(--brand-light);
+      border-radius: 50%;
+      padding: 4px;
+    }
+    
+    @media(max-width: 992px) {
+      .service-detail-card { flex-direction: column; padding: 40px 24px; gap: 40px; }
+    }
+  </style>
 </head>
 <body>
 
   <!-- ===== HEADER ===== -->
   <header class="header" id="header">
     <div class="container">
-      <a href="index.html" class="logo"><span>ارگانیکلی</span></a>
+      <a href="index.html" class="logo">
+        <img src="logo-new11.png" alt="ارگانیکلی">
+      </a>
       <nav class="nav-links">
         <a href="index.html">خانه</a>
         <a href="services.html" class="active">خدمات ما</a>
@@ -28,6 +112,8 @@
       </div>
     </div>
   </header>
+
+  <!-- Mobile Nav -->
   <div class="mobile-nav" id="mobileNav">
     <a href="index.html">خانه</a>
     <a href="services.html">خدمات ما</a>
@@ -37,189 +123,117 @@
   </div>
 
   <!-- ===== PAGE HERO ===== -->
-  <section class="page-hero">
-    <div class="page-hero-bg">خدمات</div>
+  <div class="page-hero">
     <div class="container">
-      <div class="hero-line"></div>
+      <div class="badge">راهکارهای تخصصی</div>
       <h1>خدمات ما</h1>
-      <p>مجموعه‌ای کامل از راهکارهای دیجیتال مارکتینگ برای رشد و موفقیت کسب‌وکار شما</p>
+      <p>مجموعه‌ای کامل از راهکارهای دیجیتال مارکتینگ برای رشد و موفقیت کسب‌وکار شما. راهکار مناسب خود را انتخاب کنید.</p>
     </div>
-  </section>
+  </div>
 
-  <!-- ===== SERVICE 1: SEO ===== -->
+  <!-- ===== SERVICES INTERACTIVE SECTION ===== -->
   <section class="section">
     <div class="container">
-      <div class="service-detail slide-right">
-        <div class="service-detail-text">
-          <div class="service-icon" style="margin-bottom:20px;">
-            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-          </div>
-          <h3>سئو و بهینه‌سازی</h3>
-          <p>سئو یکی از مهم‌ترین سرمایه‌گذاری‌های دیجیتال برای کسب‌وکار شماست. ما با استفاده از تکنیک‌های روز سئوی کلاه‌سفید، سایت شما را به صفحه اول گوگل می‌رسانیم و ترافیک ارگانیک پایداری ایجاد می‌کنیم.</p>
-          <p>تیم متخصص سئوی ارگانیکلی با تحلیل دقیق رقبا و بازار هدف، استراتژی جامعی برای رشد شما طراحی می‌کند که نتایج آن در بلندمدت قابل اندازه‌گیری خواهد بود.</p>
-          <ul>
-            <li>
-              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-              تحقیق و تحلیل کلمات کلیدی
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-              بهینه‌سازی on-page و technical
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-              لینک‌سازی و off-page SEO
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-              تولید محتوای سئو شده
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-              گزارش‌دهی ماهانه و تحلیل عملکرد
-            </li>
-          </ul>
-        </div>
-        <div class="service-detail-image">تصویر سئو</div>
+      
+      <!-- Tabs -->
+      <div class="service-tabs">
+        <button class="tab-btn active" data-target="tab-seo">سئو و بهینه‌سازی</button>
+        <button class="tab-btn" data-target="tab-ads">تبلیغات گوگل</button>
+        <button class="tab-btn" data-target="tab-wp">طراحی وردپرس</button>
+        <button class="tab-btn" data-target="tab-ai">اتوماسیون هوش مصنوعی</button>
       </div>
-    </div>
-  </section>
-
-  <!-- ===== SERVICE 2: Google Ads ===== -->
-  <section class="section" style="background:#0D1210;">
-    <div class="container">
-      <div class="service-detail slide-left">
-        <div class="service-detail-text">
-          <div class="service-icon" style="margin-bottom:20px;">
-            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      
+      <!-- Tab Contents -->
+      <div class="tabs-container">
+        
+        <!-- SEO -->
+        <div class="tab-content active" id="tab-seo">
+          <div class="service-detail-card">
+            <div class="service-info">
+              <h2>سئو و بهینه‌سازی (SEO)</h2>
+              <p class="text-muted" style="margin-top:16px; font-size:1.1rem;">بهینه‌سازی سایت شما برای موتورهای جستجو تا در صفحه اول گوگل دیده شوید و ترافیک ارگانیک پایداری دریافت کنید.</p>
+              
+              <ul class="feature-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> سئوی تکنیکال و افزایش سرعت سایت</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> تحقیق کلمات کلیدی هوشمند</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> تدوین استراتژی محتوا و سئو داخلی</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> لینک‌سازی کلاه‌سفید و سئوی خارجی</li>
+              </ul>
+              
+              <a href="contact.html" class="btn btn-primary">درخواست مشاوره سئو</a>
+            </div>
+            <div class="service-visual">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            </div>
           </div>
-          <h3>تبلیغات گوگل</h3>
-          <p>تبلیغات گوگل سریع‌ترین راه رسیدن به مشتریان هدفمند است. ما کمپین‌های شما را از صفر طراحی و مدیریت می‌کنیم تا هر ریال هزینه تبلیغاتی‌تان بازگشت سرمایه مشخصی داشته باشد.</p>
-          <p>تیم ما با تجربه مدیریت بودجه‌های متنوع تبلیغاتی، می‌داند چطور هزینه‌ها را بهینه کند و نرخ تبدیل را بالا ببرد.</p>
-          <ul>
-            <li>
-              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-              طراحی استراتژی کمپین
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-              مدیریت و بهینه‌سازی روزانه
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-              A/B Testing و تست خلاقیت‌ها
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-              گزارش‌دهی شفاف و تحلیل ROI
-            </li>
-          </ul>
         </div>
-        <div class="service-detail-image">تصویر گوگل ادز</div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ===== SERVICE 3: WordPress ===== -->
-  <section class="section">
-    <div class="container">
-      <div class="service-detail slide-right">
-        <div class="service-detail-text">
-          <div class="service-icon" style="margin-bottom:20px;">
-            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+        <!-- Google Ads -->
+        <div class="tab-content" id="tab-ads">
+          <div class="service-detail-card">
+            <div class="service-info">
+              <h2>تبلیغات گوگل (Google Ads)</h2>
+              <p class="text-muted" style="margin-top:16px; font-size:1.1rem;">طراحی و مدیریت کمپین‌های تبلیغاتی گوگل با هدف جذب مشتری هدفمند و بازگشت سرمایه (ROI) بالا.</p>
+              
+              <ul class="feature-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> راه‌اندازی و مدیریت کمپین‌های سرچ</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> بهینه‌سازی مداوم هزینه هر کلیک (CPC)</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> طراحی لندینگ‌پیج‌های با نرخ تبدیل بالا</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> گزارش‌دهی دقیق و ردیابی تبدیل‌ها</li>
+              </ul>
+              
+              <a href="contact.html" class="btn btn-primary">شروع تبلیغات گوگل</a>
+            </div>
+            <div class="service-visual">
+              <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
           </div>
-          <h3>طراحی وب‌سایت وردپرسی</h3>
-          <p>وب‌سایت شما ویترین دیجیتال کسب‌وکارتان است. ما وب‌سایت‌هایی طراحی می‌کنیم که هم از نظر بصری حرفه‌ای باشند، هم سریع بارگذاری شوند و هم از نظر سئو کاملاً بهینه باشند.</p>
-          <p>با استفاده از وردپرس، انعطاف‌پذیری بالا و امکان مدیریت آسان محتوا را برایتان فراهم می‌کنیم.</p>
-          <ul>
-            <li>
-              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-              طراحی UI/UX اختصاصی
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-              توسعه Responsive و واکنش‌گرا
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-              بهینه‌سازی سرعت و عملکرد
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-              پشتیبانی و بروزرسانی
-            </li>
-          </ul>
         </div>
-        <div class="service-detail-image">تصویر وردپرس</div>
-      </div>
-    </div>
-  </section>
+        
+        <!-- WordPress -->
+        <div class="tab-content" id="tab-wp">
+          <div class="service-detail-card">
+            <div class="service-info">
+              <h2>طراحی سایت وردپرسی</h2>
+              <p class="text-muted" style="margin-top:16px; font-size:1.1rem;">طراحی وب‌سایت‌های حرفه‌ای، سریع و واکنش‌گرا با وردپرس، المنتور پرو و استرا پرو منطبق بر هویت بصری شما.</p>
+              
+              <ul class="feature-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> طراحی اختصاصی رابط و تجربه کاربری (UI/UX)</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> سرعت لود فوق‌العاده و بهینه‌سازی ساختار</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> سازگاری کامل با موبایل (Responsive)</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> پیاده‌سازی فروشگاه آنلاین (ووکامرس)</li>
+              </ul>
+              
+              <a href="contact.html" class="btn btn-primary">سفارش طراحی سایت</a>
+            </div>
+            <div class="service-visual">
+              <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+            </div>
+          </div>
+        </div>
 
-  <!-- ===== SERVICE 4: PPC ===== -->
-  <section class="section" style="background:#0D1210;">
-    <div class="container">
-      <div class="service-detail slide-left">
-        <div class="service-detail-text">
-          <div class="service-icon" style="margin-bottom:20px;">
-            <svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><path d="M9 3H5a2 2 0 00-2 2v14a2 2 0 002 2h4"/><path d="M12 3v18"/><path d="M9 12h6"/></svg>
+        <!-- AI Automation -->
+        <div class="tab-content" id="tab-ai">
+          <div class="service-detail-card">
+            <div class="service-info">
+              <h2>اتوماسیون هوش مصنوعی</h2>
+              <p class="text-muted" style="margin-top:16px; font-size:1.1rem;">پیاده‌سازی اتوماسیون‌های هوشمند و ابزارهای AI برای خودکارسازی فرآیندهای بازاریابی، فروش و پشتیبانی.</p>
+              
+              <ul class="feature-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> چت‌بات‌های هوشمند پشتیبانی و فروش</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> اتوماسیون ایمیل مارکتینگ و پیامک</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> ابزارهای تولید محتوای هوشمند</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> یکپارچه‌سازی سیستم‌های CRM و فروش</li>
+              </ul>
+              
+              <a href="contact.html" class="btn btn-primary">مشاوره هوش مصنوعی</a>
+            </div>
+            <div class="service-visual">
+              <svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 014 4v1a4 4 0 01-8 0V6a4 4 0 014-4z"/><path d="M16 14h.01"/><path d="M8 14h.01"/><path d="M12 17v4"/><path d="M8 21h8"/><path d="M20 11l2-2"/><path d="M4 11l-2-2"/></svg>
+            </div>
           </div>
-          <h3>تبلیغات کلیکی</h3>
-          <p>تبلیغات کلیکی (PPC) ابزاری قدرتمند برای جذب ترافیک فوری و هدفمند به سایت شماست. ما کمپین‌های شما را به‌گونه‌ای مدیریت می‌کنیم که هزینه هر کلیک به حداقل و نرخ تبدیل به حداکثر برسد.</p>
-          <ul>
-            <li>
-              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-              کمپین‌های Google Ads و Bing
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-              تبلیغات شبکه‌های اجتماعی
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-              ریتارگتینگ و ریمارکتینگ
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-              بهینه‌سازی مداوم هزینه‌ها
-            </li>
-          </ul>
         </div>
-        <div class="service-detail-image">تصویر تبلیغات کلیکی</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== SERVICE 5: AI & Automation ===== -->
-  <section class="section">
-    <div class="container">
-      <div class="service-detail slide-right">
-        <div class="service-detail-text">
-          <div class="service-icon" style="margin-bottom:20px;">
-            <svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 014 4v1a4 4 0 01-8 0V6a4 4 0 014-4z"/><path d="M16 14h.01"/><path d="M8 14h.01"/><path d="M12 17v4"/><path d="M8 21h8"/><path d="M20 11l2-2"/><path d="M4 11l-2-2"/></svg>
-          </div>
-          <h3>اتوماسیون و هوش مصنوعی</h3>
-          <p>با پیاده‌سازی ابزارهای اتوماسیون و هوش مصنوعی، فرآیندهای بازاریابی و فروش خود را خودکار کنید و زمان و منابع ارزشمند تیم‌تان را ذخیره نمایید.</p>
-          <p>ما به شما کمک می‌کنیم تا از آخرین فناوری‌های AI در بازاریابی دیجیتال بهره‌مند شوید.</p>
-          <ul>
-            <li>
-              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-              اتوماسیون ایمیل مارکتینگ
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-              چت‌بات هوشمند و پشتیبانی AI
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-              تحلیل داده و پیش‌بینی رفتار مشتری
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-              اتوماسیون فرآیندهای فروش و بازاریابی
-            </li>
-          </ul>
-        </div>
-        <div class="service-detail-image">تصویر اتوماسیون و AI</div>
+        
       </div>
     </div>
   </section>
@@ -227,9 +241,11 @@
   <!-- ===== CTA ===== -->
   <section class="cta">
     <div class="container">
-      <h2>کسب‌وکارت رو ارگانیک رشد بده</h2>
-      <p>همین الان مشاوره رایگان دریافت کنید و مسیر رشد دیجیتال‌تان را شروع کنید.</p>
-      <a href="contact.html" class="btn btn-white btn-lg">شروع کنید</a>
+      <div class="cta-box">
+        <h2>نیاز به راهنمایی دارید؟</h2>
+        <p>کارشناسان ما آماده‌اند تا شما را در انتخاب بهترین راهکارها راهنمایی کنند.</p>
+        <a href="contact.html" class="btn btn-primary btn-lg">تماس با ما</a>
+      </div>
     </div>
   </section>
 
@@ -238,7 +254,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <h4><span class="text-green">ارگانیکلی</span></h4>
+          <img src="logo-new22.png" alt="ارگانیکلی" style="height: 48px; margin-bottom: 20px;">
           <p>آژانس دیجیتال مارکتینگ ارگانیکلی، شریک قابل اعتماد شما در مسیر رشد دیجیتال کسب‌وکارتان.</p>
         </div>
         <div class="footer-col">
@@ -260,27 +276,21 @@
             <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
             <span>info@organicly.ir</span>
           </div>
-          <div class="footer-contact-item">
-            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>تهران</span>
-          </div>
         </div>
       </div>
       <div class="footer-bottom">
         <p>&copy; ۱۴۰۵ ارگانیکلی. تمامی حقوق محفوظ است.</p>
-        <div class="footer-social">
-          <a href="#" aria-label="تلگرام"><svg viewBox="0 0 24 24"><path d="M21.198 2.433a2.242 2.242 0 00-1.022.215l-16 8a2.25 2.25 0 00.08 4.043l3.762 1.17 1.74 5.22a1.5 1.5 0 002.33.77l2.4-1.8 3.92 2.9a2.25 2.25 0 003.48-1.12l3-14a2.25 2.25 0 00-2.648-2.584z"/></svg></a>
-          <a href="#" aria-label="اینستاگرام"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg></a>
-          <a href="#" aria-label="واتساپ"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg></a>
-        </div>
       </div>
     </div>
   </footer>
 
   <script>
+    // Header scroll
     window.addEventListener('scroll', () => {
-      document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+      document.getElementById('header').classList.toggle('scrolled', window.scrollY > 20);
     });
+
+    // Mobile menu
     const hamburger = document.getElementById('hamburger');
     const mobileNav = document.getElementById('mobileNav');
     hamburger.addEventListener('click', () => {
@@ -288,17 +298,23 @@
       mobileNav.classList.toggle('active');
       document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
     });
-    mobileNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        hamburger.classList.remove('active');
-        mobileNav.classList.remove('active');
-        document.body.style.overflow = '';
+    
+    // Tabs functionality
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+    
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Remove active class from all
+        tabBtns.forEach(b => b.classList.remove('active'));
+        tabContents.forEach(c => c.classList.remove('active'));
+        
+        // Add active class to current
+        btn.classList.add('active');
+        const target = document.getElementById(btn.getAttribute('data-target'));
+        target.classList.add('active');
       });
     });
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.fade-in, .slide-right, .slide-left').forEach(el => observer.observe(el));
   </script>
 </body>
 </html>

@@ -4,18 +4,99 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>درباره ما | ارگانیکلی</title>
-  <meta name="description" content="درباره ارگانیکلی: آژانس دیجیتال مارکتینگ در تهران. تیمی متخصص با تجربه در سئو، تبلیغات آنلاین و طراحی وب‌سایت.">
+  <meta name="description" content="داستان ارگانیکلی و آشنایی با تیمی که پشت موفقیت کسب‌وکار شما ایستاده است.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Stats Section */
+    .stats-wrapper {
+      background: var(--brand-white);
+      border-radius: 24px;
+      padding: 60px 40px;
+      margin-top: -60px;
+      position: relative;
+      z-index: 10;
+      box-shadow: var(--shadow-float);
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 30px;
+      border: 1px solid var(--border-light);
+    }
+    
+    .stat-box {
+      text-align: center;
+    }
+    
+    .stat-number {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: var(--brand-primary);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    
+    .stat-label {
+      font-size: 1.1rem;
+      color: var(--brand-gray);
+      font-weight: 500;
+    }
+    
+    /* Team Section */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      margin-top: 60px;
+    }
+    
+    .team-card {
+      text-align: center;
+    }
+    
+    .team-avatar {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: var(--brand-light);
+      margin: 0 auto 20px;
+      border: 4px solid var(--brand-white);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      color: var(--brand-primary);
+      font-weight: 700;
+      transition: transform 0.3s ease;
+    }
+    
+    .team-card:hover .team-avatar {
+      transform: scale(1.05);
+    }
+    
+    .team-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    
+    .team-role {
+      color: var(--brand-secondary);
+      font-size: 0.95rem;
+    }
+  </style>
 </head>
 <body>
 
   <!-- ===== HEADER ===== -->
   <header class="header" id="header">
     <div class="container">
-      <a href="index.html" class="logo"><span>ارگانیکلی</span></a>
+      <a href="index.html" class="logo">
+        <img src="logo-new11.png" alt="ارگانیکلی">
+      </a>
       <nav class="nav-links">
         <a href="index.html">خانه</a>
         <a href="services.html">خدمات ما</a>
@@ -28,6 +109,8 @@
       </div>
     </div>
   </header>
+
+  <!-- Mobile Nav -->
   <div class="mobile-nav" id="mobileNav">
     <a href="index.html">خانه</a>
     <a href="services.html">خدمات ما</a>
@@ -37,126 +120,136 @@
   </div>
 
   <!-- ===== PAGE HERO ===== -->
-  <section class="page-hero">
-    <div class="page-hero-bg">ارگانیکلی</div>
+  <div class="page-hero" style="padding-bottom: 120px;">
     <div class="container">
-      <div class="hero-line"></div>
-      <h1>درباره ما</h1>
-      <p>ما تیمی هستیم که به رشد ارگانیک کسب‌وکارها باور داریم</p>
+      <div class="badge">درباره ما</div>
+      <h1>داستان ارگانیکلی</h1>
+      <p>ما به قدرت رشد طبیعی، شفافیت در عملکرد و خلاقیت در اجرا باور داریم.</p>
     </div>
-  </section>
-
-  <!-- ===== STORY ===== -->
-  <section class="section">
-    <div class="container">
-      <div class="about-story">
-        <div class="about-text slide-right">
-          <div class="hero-line"></div>
-          <h2 style="margin-bottom:20px;">داستان ما</h2>
-          <p>ارگانیکلی با یک باور ساده شکل گرفت: کسب‌وکارها لایق رشد واقعی و پایدار هستند، نه فقط اعداد موقتی روی داشبورد تبلیغات.</p>
-          <p>ما تیمی از متخصصان بازاریابی دیجیتال هستیم که سال‌ها تجربه در حوزه‌های سئو، تبلیغات آنلاین، طراحی وب و اتوماسیون داریم. هدف ما کمک به کسب‌وکارهای ایرانی برای رقابت مؤثر در فضای دیجیتال است.</p>
-          <p>نام «ارگانیکلی» از فلسفه ما نشأت گرفته: رشدی که واقعی، پایدار و بدون وابستگی مصنوعی باشد.</p>
-        </div>
-        <div class="about-image slide-left">
-          <span>تصویر تیم ارگانیکلی</span>
-        </div>
-      </div>
-    </div>
-  </section>
+  </div>
 
   <!-- ===== STATS ===== -->
-  <section class="section" style="background:#0D1210;">
+  <div class="container">
+    <div class="stats-wrapper">
+      <div class="stat-box">
+        <div class="stat-number">+۱۰۰</div>
+        <div class="stat-label">پروژه موفق</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">+۴۵</div>
+        <div class="stat-label">مشتری فعال</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">۹۸٪</div>
+        <div class="stat-label">رضایت مشتری</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">+۱۰</div>
+        <div class="stat-label">سال تجربه ترکیب شده</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== STORY ===== -->
+  <section class="section about-story">
     <div class="container">
-      <div class="flex justify-center gap-4 flex-wrap" style="text-align:center;">
-        <div class="service-card fade-in" style="min-width:180px;text-align:center;padding:36px 24px;">
-          <div style="font-size:2.8rem;font-weight:800;color:var(--green);">۱۰۰+</div>
-          <p style="margin-top:8px;color:var(--gray);">پروژه موفق</p>
+      <div class="flex flex-col md-row items-center gap-4">
+        <div class="about-text" style="flex: 1; min-width: 300px;">
+          <h2 class="section-title">چگونه شروع کردیم؟</h2>
+          <p>ارگانیکلی با یک ایده ساده اما قدرتمند شکل گرفت: **رشد باید طبیعی و پایدار باشد.** بسیاری از کسب‌وکارها بودجه‌های کلانی را صرف تبلیغاتی می‌کنند که اثرشان با قطع شدن بودجه از بین می‌رود.</p>
+          <p>ما تصمیم گرفتیم آژانسی باشیم که روی استراتژی‌های زیربنایی تمرکز می‌کند. از سئو و تولید محتوای ارزشمند گرفته تا طراحی وب‌سایت‌های بهینه و اتوماسیون فرآیندها. هدف ما تبدیل شدن به بازوی رشد دیجیتال شماست.</p>
+          <a href="contact.html" class="btn btn-secondary mt-3">به ما بپیوندید</a>
         </div>
-        <div class="service-card fade-in" style="min-width:180px;text-align:center;padding:36px 24px;">
-          <div style="font-size:2.8rem;font-weight:800;color:var(--green);">۵۰+</div>
-          <p style="margin-top:8px;color:var(--gray);">مشتری راضی</p>
-        </div>
-        <div class="service-card fade-in" style="min-width:180px;text-align:center;padding:36px 24px;">
-          <div style="font-size:2.8rem;font-weight:800;color:var(--green);">۵+</div>
-          <p style="margin-top:8px;color:var(--gray);">سال تجربه</p>
+        <div class="about-image" style="flex: 1; min-width: 300px; display: flex; justify-content: center;">
+          <!-- Organic Abstract visual representing growth -->
+          <svg width="100%" height="auto" viewBox="0 0 400 400" fill="none" style="max-width: 400px;">
+            <circle cx="200" cy="200" r="160" fill="var(--brand-light)" />
+            <path d="M120 280 C180 180, 220 220, 280 120" stroke="var(--brand-primary)" stroke-width="12" stroke-linecap="round" />
+            <circle cx="280" cy="120" r="16" fill="var(--brand-secondary)" />
+            <circle cx="120" cy="280" r="16" fill="var(--brand-primary)" />
+          </svg>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ===== VALUES ===== -->
-  <section class="section">
+  <section class="section" style="background: var(--bg-card);">
     <div class="container">
       <div class="flex flex-col items-center text-center">
         <h2 class="section-title">ارزش‌های ما</h2>
-        <p class="section-subtitle">اصولی که در تمام کارهایمان رعایت می‌کنیم</p>
+        <p class="section-subtitle">اصولی که قطب‌نمای تصمیم‌گیری‌ها و فعالیت‌های ما در ارگانیکلی هستند.</p>
       </div>
+      
       <div class="values-grid">
-        <div class="value-card fade-in">
+        <div class="value-card">
           <div class="value-icon">
             <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </div>
-          <h4>شفافیت</h4>
-          <p>گزارش‌دهی شفاف و صادقانه. شما همیشه می‌دانید بودجه‌تان کجا صرف شده و چه نتیجه‌ای داشته.</p>
+          <h3>شفافیت</h3>
+          <p class="text-muted">ارائه گزارش‌های دقیق و شفاف بدون بزرگنمایی. شما دقیقاً می‌دانید روی چه چیزی سرمایه‌گذاری کرده‌اید.</p>
         </div>
-        <div class="value-card fade-in">
+        
+        <div class="value-card">
           <div class="value-icon">
-            <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
           </div>
-          <h4>نتیجه‌محور</h4>
-          <p>ما به اعداد و نتایج واقعی متعهدیم. هر استراتژی با هدف مشخص و قابل اندازه‌گیری طراحی می‌شود.</p>
+          <h3>نتیجه‌محور</h3>
+          <p class="text-muted">تمرکز ما روی معیارهای واقعی رشد مانند افزایش فروش و سرنخ است، نه فقط ترافیک نمایشی.</p>
         </div>
-        <div class="value-card fade-in">
+        
+        <div class="value-card">
           <div class="value-icon">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 1 4 4c0 2.21-1.79 4-4 4s-4-1.79-4-4a4 4 0 0 1 4-4z"/><path d="M9 14h6a5 5 0 0 1 5 5v3H4v-3a5 5 0 0 1 5-5z"/></svg>
           </div>
-          <h4>خلاقیت</h4>
-          <p>راه‌حل‌های خلاقانه و متفاوت برای هر کسب‌وکار. ما از الگوهای تکراری فاصله می‌گیریم.</p>
+          <h3>تعهد به مشتری</h3>
+          <p class="text-muted">ما خود را جزئی از تیم شما می‌دانیم و برای موفقیت شما با تمام توان تلاش می‌کنیم.</p>
         </div>
-        <div class="value-card fade-in">
+        
+        <div class="value-card">
           <div class="value-icon">
-            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M9.69 16L3.95 6.06M14.31 16H2.83m13.79-4l-5.74 9.94"/></svg>
           </div>
-          <h4>تعهد</h4>
-          <p>ما نه فقط فروشنده، بلکه شریک تجاری شما هستیم. موفقیت شما، موفقیت ماست.</p>
+          <h3>خلاقیت</h3>
+          <p class="text-muted">یافتن راه‌حل‌های هوشمندانه و نوآورانه برای چالش‌های پیچیده دیجیتال مارکتینگ.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ===== TEAM ===== -->
-  <section class="section" style="background:#0D1210;">
+  <section class="section">
     <div class="container">
       <div class="flex flex-col items-center text-center">
-        <h2 class="section-title">تیم ما</h2>
-        <p class="section-subtitle">متخصصانی که با انرژی و تجربه در کنار شما هستند</p>
+        <h2 class="section-title">تیم ارگانیکلی</h2>
+        <p class="section-subtitle">متخصصانی که با عشق و تجربه، مسیر رشد شما را هموار می‌کنند.</p>
       </div>
+      
       <div class="team-grid">
-        <div class="team-card fade-in">
-          <div class="team-avatar">م</div>
-          <h4>محمد</h4>
-          <p class="role">مدیر پروژه</p>
+        <div class="team-card">
+          <div class="team-avatar">ام</div>
+          <div class="team-name">امیرحسین رضایی</div>
+          <div class="team-role">مدیرعامل و استراتژیست</div>
         </div>
-        <div class="team-card fade-in">
+        
+        <div class="team-card">
+          <div class="team-avatar">ن</div>
+          <div class="team-name">نیلوفر احمدی</div>
+          <div class="team-role">مدیر سئو (SEO Lead)</div>
+        </div>
+        
+        <div class="team-card">
+          <div class="team-avatar">پ</div>
+          <div class="team-name">پویا کمالی</div>
+          <div class="team-role">متخصص گوگل ادز</div>
+        </div>
+        
+        <div class="team-card">
           <div class="team-avatar">س</div>
-          <h4>سارا</h4>
-          <p class="role">کارشناس سئو</p>
-        </div>
-        <div class="team-card fade-in">
-          <div class="team-avatar">ع</div>
-          <h4>علی</h4>
-          <p class="role">طراح وب</p>
+          <div class="team-name">سارا هاشمی</div>
+          <div class="team-role">طراح ارشد UI/UX</div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ===== CTA ===== -->
-  <section class="cta">
-    <div class="container">
-      <h2>با ما همکاری کنید</h2>
-      <p>آماده‌اید کسب‌وکارتان را به سطح بعدی برسانید؟</p>
-      <a href="contact.html" class="btn btn-white btn-lg">تماس با ما</a>
     </div>
   </section>
 
@@ -165,7 +258,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <h4><span class="text-green">ارگانیکلی</span></h4>
+          <img src="logo-new22.png" alt="ارگانیکلی" style="height: 48px; margin-bottom: 20px;">
           <p>آژانس دیجیتال مارکتینگ ارگانیکلی، شریک قابل اعتماد شما در مسیر رشد دیجیتال کسب‌وکارتان.</p>
         </div>
         <div class="footer-col">
@@ -187,27 +280,19 @@
             <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
             <span>info@organicly.ir</span>
           </div>
-          <div class="footer-contact-item">
-            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>تهران</span>
-          </div>
         </div>
       </div>
       <div class="footer-bottom">
         <p>&copy; ۱۴۰۵ ارگانیکلی. تمامی حقوق محفوظ است.</p>
-        <div class="footer-social">
-          <a href="#" aria-label="تلگرام"><svg viewBox="0 0 24 24"><path d="M21.198 2.433a2.242 2.242 0 00-1.022.215l-16 8a2.25 2.25 0 00.08 4.043l3.762 1.17 1.74 5.22a1.5 1.5 0 002.33.77l2.4-1.8 3.92 2.9a2.25 2.25 0 003.48-1.12l3-14a2.25 2.25 0 00-2.648-2.584z"/></svg></a>
-          <a href="#" aria-label="اینستاگرام"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg></a>
-          <a href="#" aria-label="واتساپ"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg></a>
-        </div>
       </div>
     </div>
   </footer>
 
   <script>
     window.addEventListener('scroll', () => {
-      document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+      document.getElementById('header').classList.toggle('scrolled', window.scrollY > 20);
     });
+
     const hamburger = document.getElementById('hamburger');
     const mobileNav = document.getElementById('mobileNav');
     hamburger.addEventListener('click', () => {
@@ -215,17 +300,6 @@
       mobileNav.classList.toggle('active');
       document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
     });
-    mobileNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        hamburger.classList.remove('active');
-        mobileNav.classList.remove('active');
-        document.body.style.overflow = '';
-      });
-    });
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.fade-in, .slide-right, .slide-left').forEach(el => observer.observe(el));
   </script>
 </body>
 </html>

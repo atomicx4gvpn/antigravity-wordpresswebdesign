@@ -16,7 +16,7 @@
   <header class="header" id="header">
     <div class="container">
       <a href="index.html" class="logo">
-        <span>ارگانیکلی</span>
+        <img src="logo-new11.png" alt="ارگانیکلی">
       </a>
       <nav class="nav-links">
         <a href="index.html" class="active">خانه</a>
@@ -24,7 +24,10 @@
         <a href="about.html">درباره ما</a>
         <a href="contact.html">تماس با ما</a>
       </nav>
-      <a href="contact.html" class="btn btn-primary">مشاوره رایگان</a>
+      <a href="contact.html" class="btn btn-primary">
+        مشاوره رایگان
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </a>
       <div class="hamburger" id="hamburger">
         <span></span>
         <span></span>
@@ -44,17 +47,90 @@
 
   <!-- ===== HERO ===== -->
   <section class="hero">
-    <div class="hero-bg-text">ارگانیک</div>
-    <div class="hero-shape hero-shape-1"></div>
-    <div class="hero-shape hero-shape-2"></div>
+    <div class="hero-shape-grid"></div>
+    <div class="hero-glow-1"></div>
+    <div class="hero-glow-2"></div>
+    
     <div class="container">
       <div class="hero-content">
-        <div class="hero-line"></div>
+        <div class="badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          رشد طبیعی و هوشمندانه
+        </div>
         <h1>کسب‌وکارت رو<br><span class="highlight">ارگانیک</span> رشد بده</h1>
-        <p>ما به کسب‌وکارها کمک می‌کنیم تا از طریق استراتژی‌های هوشمندانه دیجیتال مارکتینگ، به رشد پایدار و واقعی برسند — بدون وابستگی به تبلیغات پرهزینه.</p>
+        <p class="lead">ما به کسب‌وکارها کمک می‌کنیم تا از طریق استراتژی‌های هوشمندانه دیجیتال مارکتینگ، به رشد پایدار و واقعی برسند — بدون وابستگی به تبلیغات پرهزینه.</p>
         <div class="hero-buttons">
-          <a href="contact.html" class="btn btn-primary btn-lg">شروع کنید</a>
-          <a href="services.html" class="btn btn-outline btn-lg">خدمات ما</a>
+          <a href="contact.html" class="btn btn-primary btn-lg">
+            شروع کنید
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          </a>
+          <a href="services.html" class="btn btn-secondary btn-lg">خدمات ما</a>
+        </div>
+      </div>
+      
+      <div class="hero-visual">
+        <!-- Abstract Organic Growth SVG -->
+        <svg class="hero-graphic" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="200" cy="200" r="180" fill="#E8F2EA" />
+          <path d="M100 280 L160 180 L220 220 L280 120" stroke="#2E5A3B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="100" cy="280" r="12" fill="#9CAF88" />
+          <circle cx="160" cy="180" r="12" fill="#9CAF88" />
+          <circle cx="220" cy="220" r="12" fill="#9CAF88" />
+          <circle cx="280" cy="120" r="16" fill="#2E5A3B" />
+          <!-- Leaf element -->
+          <path d="M280 120 C320 80, 350 100, 320 140 C290 180, 270 160, 280 120 Z" fill="#9CAF88" opacity="0.8" />
+          <path d="M150 140 C170 120, 190 130, 180 150 C170 170, 150 160, 150 140 Z" fill="#2E5A3B" opacity="0.6" />
+        </svg>
+
+        <div class="hero-stats-badge">
+          <div class="icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </div>
+          <div>
+            <h4>+۹۸٪</h4>
+            <p>رضایت مشتریان</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ROI CALCULATOR ===== -->
+  <section class="section roi-calculator">
+    <div class="container">
+      <div class="flex flex-col items-center text-center">
+        <h2>تخمین رشد ارگانیک</h2>
+        <p class="section-subtitle">با استفاده از ماشین حساب زیر، پتانسیل رشد ترافیک و سرنخ‌های فروش سایت خود را محاسبه کنید.</p>
+      </div>
+
+      <div class="roi-card">
+        <div class="roi-controls">
+          <div class="range-group">
+            <label>
+              <span>بازدیدکننده فعلی ماهانه:</span>
+              <span id="traffic-val">۵,۰۰۰</span>
+            </label>
+            <input type="range" id="traffic-slider" class="range-slider" min="1000" max="50000" step="1000" value="5000">
+          </div>
+          
+          <div class="range-group">
+            <label>
+              <span>نرخ تبدیل فعلی (٪):</span>
+              <span id="cr-val">۲٪</span>
+            </label>
+            <input type="range" id="cr-slider" class="range-slider" min="0.5" max="10" step="0.5" value="2">
+          </div>
+        </div>
+        
+        <div class="roi-results">
+          <div class="result-box">
+            <h3 id="result-traffic">۱۵,۰۰۰</h3>
+            <p>بازدیدکننده تخمینی بعد از ۶ ماه</p>
+          </div>
+          <div class="result-box">
+            <h3 id="result-leads">۴۵۰</h3>
+            <p>سرنخ فروش (Lead) جدید در ماه</p>
+          </div>
         </div>
       </div>
     </div>
@@ -65,55 +141,91 @@
     <div class="container">
       <div class="flex flex-col items-center text-center">
         <h2 class="section-title">خدمات ما</h2>
-        <p class="section-subtitle">راهکارهای جامع دیجیتال مارکتینگ برای رشد کسب‌وکار شما</p>
+        <p class="section-subtitle">راهکارهای جامع دیجیتال مارکتینگ برای رشد پایدار کسب‌وکار شما</p>
       </div>
       <div class="services-grid">
 
-        <!-- سئو -->
-        <div class="service-card fade-in">
+        <div class="service-card">
           <div class="service-icon">
             <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
           </div>
           <h3>سئو و بهینه‌سازی</h3>
           <p>بهینه‌سازی سایت شما برای موتورهای جستجو تا در صفحه اول گوگل دیده شوید و ترافیک ارگانیک پایداری دریافت کنید.</p>
+          <a href="services.html" class="service-link">اطلاعات بیشتر <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
         </div>
 
-        <!-- گوگل ادز -->
-        <div class="service-card fade-in">
+        <div class="service-card">
           <div class="service-icon">
             <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
           </div>
           <h3>تبلیغات گوگل</h3>
           <p>طراحی و مدیریت کمپین‌های تبلیغاتی گوگل ادز با هدف جذب مشتری هدفمند و بازگشت سرمایه بالا.</p>
+          <a href="services.html" class="service-link">اطلاعات بیشتر <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
         </div>
 
-        <!-- وردپرس -->
-        <div class="service-card fade-in">
+        <div class="service-card">
           <div class="service-icon">
             <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
           </div>
-          <h3>طراحی وب‌سایت وردپرسی</h3>
+          <h3>طراحی سایت وردپرسی</h3>
           <p>طراحی وب‌سایت‌های حرفه‌ای، سریع و واکنش‌گرا با وردپرس که هم کاربرپسند باشند و هم از نظر سئو بهینه.</p>
+          <a href="services.html" class="service-link">اطلاعات بیشتر <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
         </div>
 
-        <!-- کلیکی -->
-        <div class="service-card fade-in">
+        <div class="service-card">
           <div class="service-icon">
             <svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><path d="M9 3H5a2 2 0 00-2 2v14a2 2 0 002 2h4"/><path d="M12 3v18"/><path d="M9 12h6"/></svg>
           </div>
           <h3>تبلیغات کلیکی</h3>
-          <p> مدیریت حرفه‌ای کمپین‌های PPC با بهینه‌سازی مداوم هزینه و نرخ تبدیل برای بیشترین بازدهی تبلیغاتی.</p>
+          <p> مدیریت حرفه‌ای کمپین‌های PPC با بهینه‌سازی مداوم هزینه و نرخ تبدیل برای بیشترین بازدهی.</p>
+          <a href="services.html" class="service-link">اطلاعات بیشتر <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
         </div>
 
-        <!-- اتوماسیون -->
-        <div class="service-card fade-in">
+        <div class="service-card">
           <div class="service-icon">
             <svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 014 4v1a4 4 0 01-8 0V6a4 4 0 014-4z"/><path d="M16 14h.01"/><path d="M8 14h.01"/><path d="M12 17v4"/><path d="M8 21h8"/><path d="M20 11l2-2"/><path d="M4 11l-2-2"/></svg>
           </div>
-          <h3>اتوماسیون و هوش مصنوعی</h3>
+          <h3>اتوماسیون هوش مصنوعی</h3>
           <p>پیاده‌سازی اتوماسیون‌های هوشمند و ابزارهای AI برای خودکارسازی فرآیندهای بازاریابی و افزایش بهره‌وری.</p>
+          <a href="services.html" class="service-link">اطلاعات بیشتر <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
         </div>
 
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WORKFLOW STEPPER ===== -->
+  <section class="section workflow">
+    <div class="container">
+      <div class="flex flex-col items-center text-center">
+        <h2 class="section-title">مراحل کار ما</h2>
+        <p class="section-subtitle">فرایند شفاف و ساختاریافته ارگانیکلی برای رسیدن به بهترین نتایج</p>
+      </div>
+
+      <div class="stepper-container" id="stepper">
+        <div class="stepper-line"></div>
+        <div class="stepper-progress" id="stepper-progress"></div>
+        
+        <div class="step-item active">
+          <div class="step-number">۱</div>
+          <h4>تحلیل و بررسی</h4>
+          <p>بررسی وضعیت فعلی سایت و رقبا برای شناسایی نقاط ضعف و قوت.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-number">۲</div>
+          <h4>تدوین استراتژی</h4>
+          <p>طراحی یک برنامه عملیاتی دقیق متناسب با اهداف کسب‌وکار شما.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-number">۳</div>
+          <h4>اجرا و بهینه‌سازی</h4>
+          <p>پیاده‌سازی استراتژی‌ها و بهینه‌سازی مداوم برای کسب بهترین رتبه.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-number">۴</div>
+          <h4>گزارش‌دهی و توسعه</h4>
+          <p>ارائه گزارش‌های شفاف و برنامه‌ریزی برای فازهای بعدی رشد.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -123,11 +235,11 @@
     <div class="container">
       <div class="flex flex-col items-center text-center">
         <h2 class="section-title">نظرات مشتریان</h2>
-        <p class="section-subtitle">تجربه همکاران ما از کار با ارگانیکلی</p>
+        <p class="section-subtitle">تجربه برندهایی که به ارگانیکلی اعتماد کرده‌اند</p>
       </div>
       <div class="testimonials-grid">
 
-        <div class="testimonial-card fade-in">
+        <div class="testimonial-card">
           <div class="testimonial-stars">
             <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
             <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
@@ -136,7 +248,7 @@
             <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
           </div>
           <div class="testimonial-text">
-            <p>تیم ارگانیکلی با استراتژی سئوی حرفه‌ای‌شون ترافیک سایت ما رو در ۳ ماه به دو برابر رساندن. واقعاً نتیجه‌محور کار می‌کنن.</p>
+            تیم ارگانیکلی با استراتژی سئوی حرفه‌ای‌شون ترافیک سایت ما رو در ۳ ماه به دو برابر رساندن. واقعاً نتیجه‌محور کار می‌کنن و گزارش‌های شفافی میدن.
           </div>
           <div class="testimonial-author">
             <div class="testimonial-avatar">م</div>
@@ -147,7 +259,7 @@
           </div>
         </div>
 
-        <div class="testimonial-card fade-in">
+        <div class="testimonial-card">
           <div class="testimonial-stars">
             <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
             <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
@@ -156,33 +268,13 @@
             <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
           </div>
           <div class="testimonial-text">
-            <p>طراحی سایت فروشگاهی ما توسط تیم ارگانیکلی انجام شد. از کیفیت کار و سرعت اجرا بسیار راضی هستم و فروش آنلاینم چند برابر شده.</p>
+            طراحی سایت فروشگاهی ما توسط تیم ارگانیکلی انجام شد. از کیفیت کار و سرعت اجرا بسیار راضی هستم. هویت بصری فوق‌العاده‌ای پیاده‌سازی کردن.
           </div>
           <div class="testimonial-author">
             <div class="testimonial-avatar">س</div>
             <div>
               <div class="testimonial-name">سارا راحیل‌پور</div>
               <div class="testimonial-role">مدیرعامل فروشگاه پوشاک</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="testimonial-card fade-in">
-          <div class="testimonial-stars">
-            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
-          <div class="testimonial-text">
-            <p>کمپین تبلیغات گوگل ما توسط ارگانیکلی مدیریت می‌شه. ROI کمپین‌ها به‌طرز چشمگیری بهتر شده و هزینه هر لید کاهش پیدا کرده.</p>
-          </div>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">ع</div>
-            <div>
-              <div class="testimonial-name">علی‌رضا کمالی</div>
-              <div class="testimonial-role">مدیر برند مدیکال توریسم</div>
             </div>
           </div>
         </div>
@@ -194,9 +286,14 @@
   <!-- ===== CTA ===== -->
   <section class="cta">
     <div class="container">
-      <h2>آماده‌اید کسب‌وکارتان را متحول کنید؟</h2>
-      <p>همین الان با ما تماس بگیرید و مشاوره رایگان دریافت کنید.</p>
-      <a href="contact.html" class="btn btn-white btn-lg">تماس با ما</a>
+      <div class="cta-box">
+        <h2>آماده‌اید کسب‌وکارتان را متحول کنید؟</h2>
+        <p>همین الان با ما تماس بگیرید و یک جلسه مشاوره رایگان برای تحلیل وضعیت کسب‌وکارتان رزرو کنید.</p>
+        <a href="contact.html" class="btn btn-primary btn-lg">
+          درخواست مشاوره
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -205,8 +302,8 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <h4><span class="text-green">ارگانیکلی</span></h4>
-          <p>آژانس دیجیتال مارکتینگ ارگانیکلی، شریک قابل اعتماد شما در مسیر رشد دیجیتال کسب‌وکارتان.</p>
+          <img src="logo-new22.png" alt="ارگانیکلی" style="height: 48px; margin-bottom: 20px;">
+          <p>آژانس دیجیتال مارکتینگ ارگانیکلی، شریک قابل اعتماد شما در مسیر رشد دیجیتال کسب‌وکارتان با تمرکز بر سئو و استراتژی‌های نتیجه‌محور.</p>
         </div>
         <div class="footer-col">
           <h4>لینک‌های سریع</h4>
@@ -229,7 +326,7 @@
           </div>
           <div class="footer-contact-item">
             <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>تهران</span>
+            <span>تهران، ایران</span>
           </div>
         </div>
       </div>
@@ -253,7 +350,22 @@
   <script>
     // Header scroll effect
     window.addEventListener('scroll', () => {
-      document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+      document.getElementById('header').classList.toggle('scrolled', window.scrollY > 20);
+      
+      // Stepper Animation
+      const stepper = document.getElementById('stepper');
+      const progress = document.getElementById('stepper-progress');
+      const items = document.querySelectorAll('.step-item');
+      
+      if(stepper) {
+        const rect = stepper.getBoundingClientRect();
+        if(rect.top < window.innerHeight * 0.7) {
+          progress.style.width = '100%';
+          setTimeout(() => items[1].classList.add('active'), 300);
+          setTimeout(() => items[2].classList.add('active'), 600);
+          setTimeout(() => items[3].classList.add('active'), 900);
+        }
+      }
     });
 
     // Mobile menu
@@ -264,25 +376,34 @@
       mobileNav.classList.toggle('active');
       document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
     });
-    mobileNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        hamburger.classList.remove('active');
-        mobileNav.classList.remove('active');
-        document.body.style.overflow = '';
-      });
-    });
+    
+    // ROI Calculator Logic
+    const trafficSlider = document.getElementById('traffic-slider');
+    const crSlider = document.getElementById('cr-slider');
+    const trafficVal = document.getElementById('traffic-val');
+    const crVal = document.getElementById('cr-val');
+    const resultTraffic = document.getElementById('result-traffic');
+    const resultLeads = document.getElementById('result-leads');
 
-    // Scroll animations
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.1 });
+    function calculateROI() {
+      const traffic = parseInt(trafficSlider.value);
+      const cr = parseFloat(crSlider.value);
+      
+      // Assume 3x traffic growth over 6 months with SEO
+      const newTraffic = traffic * 3;
+      const leads = Math.round(newTraffic * (cr / 100));
+      
+      trafficVal.textContent = traffic.toLocaleString('fa-IR');
+      crVal.textContent = cr.toLocaleString('fa-IR') + '٪';
+      
+      resultTraffic.textContent = newTraffic.toLocaleString('fa-IR');
+      resultLeads.textContent = leads.toLocaleString('fa-IR');
+    }
 
-    document.querySelectorAll('.fade-in, .slide-right, .slide-left').forEach(el => observer.observe(el));
+    trafficSlider.addEventListener('input', calculateROI);
+    crSlider.addEventListener('input', calculateROI);
+    calculateROI(); // Init
+
   </script>
-
 </body>
 </html>

@@ -4,18 +4,123 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>تماس با ما | ارگانیکلی</title>
-  <meta name="description" content="تماس با آژانس دیجیتال مارکتینگ ارگانیکلی در تهران. مشاوره رایگان سئو، تبلیغات گوگل و طراحی سایت.">
+  <meta name="description" content="با تیم تخصصی ارگانیکلی در تماس باشید. ما آماده پاسخگویی به سوالات شما و ارائه مشاوره رایگان هستیم.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    .contact-layout {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 60px;
+      margin-top: 40px;
+    }
+    
+    .contact-form-col {
+      flex: 3;
+      min-width: 320px;
+      background: var(--brand-white);
+      padding: 60px;
+      border-radius: 24px;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .contact-info-col {
+      flex: 2;
+      min-width: 300px;
+    }
+    
+    .contact-info-card {
+      background: var(--brand-light);
+      padding: 40px;
+      border-radius: 24px;
+      border: 1px solid rgba(46, 90, 59, 0.1);
+      margin-bottom: 24px;
+    }
+    
+    .contact-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .contact-info-item:last-child { margin-bottom: 0; }
+    
+    .contact-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--brand-white);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--brand-primary);
+      flex-shrink: 0;
+    }
+    
+    .contact-text h5 {
+      color: var(--brand-gray);
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+    .contact-text p {
+      color: var(--brand-dark);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    
+    /* FAQ Accordion */
+    .faq-wrapper { margin-top: 60px; }
+    .faq-item {
+      background: var(--brand-white);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .faq-header {
+      padding: 20px 24px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      color: var(--brand-dark);
+    }
+    .faq-header svg {
+      width: 20px;
+      height: 20px;
+      transition: transform 0.3s;
+    }
+    .faq-item.active .faq-header svg { transform: rotate(180deg); }
+    .faq-body {
+      padding: 0 24px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.4s ease;
+      color: var(--brand-gray);
+      line-height: 1.8;
+    }
+    .faq-item.active .faq-body {
+      padding: 0 24px 24px;
+      max-height: 300px;
+    }
+    
+    @media (max-width: 768px) {
+      .contact-form-col { padding: 40px 24px; }
+    }
+  </style>
 </head>
 <body>
 
   <!-- ===== HEADER ===== -->
   <header class="header" id="header">
     <div class="container">
-      <a href="index.html" class="logo"><span>ارگانیکلی</span></a>
+      <a href="index.html" class="logo">
+        <img src="logo-new11.png" alt="ارگانیکلی">
+      </a>
       <nav class="nav-links">
         <a href="index.html">خانه</a>
         <a href="services.html">خدمات ما</a>
@@ -28,6 +133,8 @@
       </div>
     </div>
   </header>
+
+  <!-- Mobile Nav -->
   <div class="mobile-nav" id="mobileNav">
     <a href="index.html">خانه</a>
     <a href="services.html">خدمات ما</a>
@@ -37,101 +144,150 @@
   </div>
 
   <!-- ===== PAGE HERO ===== -->
-  <section class="page-hero">
-    <div class="page-hero-bg">تماس</div>
+  <div class="page-hero">
     <div class="container">
-      <div class="hero-line"></div>
+      <div class="badge">در ارتباط باشیم</div>
       <h1>تماس با ما</h1>
-      <p>منتظر شنیدن صدای شما هستیم. همین الان پیام بدهید.</p>
+      <p>ما اینجا هستیم تا به شما در مسیر رشد دیجیتال کمک کنیم. پیام بگذارید تا کارشناسان ما در سریع‌ترین زمان ممکن با شما تماس بگیرند.</p>
     </div>
-  </section>
+  </div>
 
-  <!-- ===== CONTACT ===== -->
+  <!-- ===== CONTACT SECTION ===== -->
   <section class="section">
     <div class="container">
-      <div class="contact-grid">
-        <!-- Form -->
-        <div class="contact-form slide-right">
-          <h3 style="margin-bottom:24px;">پیام بگذارید</h3>
-          <form id="contactForm" onsubmit="handleSubmit(event)">
-            <div class="form-group">
-              <label for="name">نام و نام خانوادگی</label>
-              <input type="text" id="name" name="name" placeholder="نام خود را وارد کنید" required>
+      <div class="contact-layout">
+        
+        <!-- Form Column -->
+        <div class="contact-form-col">
+          <h2 style="font-size: 1.8rem; margin-bottom: 8px;">ارسال پیام مستقیم</h2>
+          <p class="text-muted" style="margin-bottom: 32px;">فرم زیر را تکمیل کنید تا مشاوره اختصاصی دریافت کنید.</p>
+          
+          <form class="wpforms-form" onsubmit="event.preventDefault(); alert('این یک پیش‌نمایش است. در نسخه نهایی به WPForms متصل می‌شود.');">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
+              <div class="wpforms-field">
+                <label>نام و نام خانوادگی *</label>
+                <input type="text" required placeholder="مثال: علی حسینی">
+              </div>
+              <div class="wpforms-field">
+                <label>شماره تماس *</label>
+                <input type="tel" required placeholder="۰۹۱۲۳۴۵۶۷۸۹">
+              </div>
             </div>
-            <div class="form-group">
-              <label for="email">ایمیل</label>
-              <input type="email" id="email" name="email" placeholder="example@email.com" dir="ltr" required>
+            
+            <div class="wpforms-field" style="margin-bottom: 24px;">
+              <label>آدرس ایمیل</label>
+              <input type="email" placeholder="example@domain.com">
             </div>
-            <div class="form-group">
-              <label for="phone">تلفن</label>
-              <input type="tel" id="phone" name="phone" placeholder="۰۹۱۲۱۲۳۴۵۶۷" dir="ltr">
-            </div>
-            <div class="form-group">
-              <label for="service">خدمت مورد نظر</label>
-              <select id="service" name="service">
+            
+            <div class="wpforms-field" style="margin-bottom: 24px;">
+              <label>خدمت مورد نظر *</label>
+              <select required>
                 <option value="">انتخاب کنید...</option>
-                <option value="seo">سئو و بهینه‌سازی</option>
-                <option value="google-ads">تبلیغات گوگل</option>
-                <option value="wordpress">طراحی وب‌سایت وردپرسی</option>
-                <option value="ppc">تبلیغات کلیکی</option>
-                <option value="automation">اتوماسیون و هوش مصنوعی</option>
+                <option>سئو و بهینه‌سازی</option>
+                <option>تبلیغات گوگل (Google Ads)</option>
+                <option>طراحی وب‌سایت وردپرسی</option>
+                <option>تبلیغات کلیکی (PPC)</option>
+                <option>اتوماسیون و هوش مصنوعی</option>
+                <option>سایر موارد</option>
               </select>
             </div>
-            <div class="form-group">
-              <label for="message">پیام شما</label>
-              <textarea id="message" name="message" placeholder="پیام خود را اینجا بنویسید..." rows="5" required></textarea>
+            
+            <div class="wpforms-field" style="margin-bottom: 32px;">
+              <label>پیام شما *</label>
+              <textarea required rows="4" placeholder="درباره کسب‌وکار خود و نیازهایتان توضیح دهید..."></textarea>
             </div>
-            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;">ارسال پیام</button>
+            
+            <div class="wpforms-submit-container">
+              <button type="submit" class="wpforms-submit">ارسال پیام و درخواست مشاوره</button>
+            </div>
           </form>
         </div>
-
-        <!-- Info -->
-        <div class="contact-info slide-left">
+        
+        <!-- Info Column -->
+        <div class="contact-info-col">
           <div class="contact-info-card">
             <div class="contact-info-item">
-              <div class="contact-info-icon">
-                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
               </div>
-              <div>
-                <div class="contact-info-label">تلفن</div>
-                <div class="contact-info-value" dir="ltr" style="text-align:right;">۰۹۳۷۳۳۲۵۷۴۹</div>
-              </div>
-            </div>
-            <div class="contact-info-item">
-              <div class="contact-info-icon">
-                <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
-              </div>
-              <div>
-                <div class="contact-info-label">ایمیل</div>
-                <div class="contact-info-value" dir="ltr">info@organicly.ir</div>
+              <div class="contact-text">
+                <h5>تلفن تماس</h5>
+                <p>۰۹۳۷۳۳۲۵۷۴۹</p>
               </div>
             </div>
+            
             <div class="contact-info-item">
-              <div class="contact-info-icon">
-                <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
               </div>
-              <div>
-                <div class="contact-info-label">آدرس</div>
-                <div class="contact-info-value">تهران</div>
+              <div class="contact-text">
+                <h5>ایمیل</h5>
+                <p>info@organicly.ir</p>
               </div>
             </div>
+            
             <div class="contact-info-item">
-              <div class="contact-info-icon">
-                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
               </div>
-              <div>
-                <div class="contact-info-label">ساعات کاری</div>
-                <div class="contact-info-value">شنبه تا پنج‌شنبه — ۹ صبح تا ۶ عصر</div>
+              <div class="contact-text">
+                <h5>آدرس دفتر</h5>
+                <p>تهران، ایران</p>
+              </div>
+            </div>
+            
+            <div class="contact-info-item">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24" width="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="contact-text">
+                <h5>ساعات کاری</h5>
+                <p>شنبه تا چهارشنبه: ۹ صبح - ۶ عصر</p>
               </div>
             </div>
           </div>
         </div>
+        
       </div>
-
-      <!-- Map placeholder -->
-      <div class="map-placeholder fade-in">
-        <span>نقشه گوگل — در صورت نیاز اضافه می‌شود</span>
+      
+      <!-- FAQ Section -->
+      <div class="faq-wrapper">
+        <h2 class="text-center" style="margin-bottom: 40px; color: var(--brand-primary);">سوالات متداول</h2>
+        <div style="max-width: 800px; margin: 0 auto;">
+          
+          <div class="faq-item">
+            <div class="faq-header">
+              زمان نتیجه‌گیری در سئو چقدر است؟
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="faq-body">
+              سئو یک فرآیند مستمر است. معمولاً تغییرات اولیه در ماه دوم یا سوم قابل مشاهده است، اما برای رسیدن به نتایج پایدار و رقابت در کلمات کلیدی سخت، معمولاً بین ۶ تا ۹ ماه زمان نیاز است.
+            </div>
+          </div>
+          
+          <div class="faq-item">
+            <div class="faq-header">
+              آیا برای شروع گوگل ادز نیاز به بودجه زیادی داریم؟
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="faq-body">
+              خیر. یکی از مزایای گوگل ادز امکان مدیریت دقیق بودجه است. شما می‌توانید با بودجه روزانه محدود شروع کنید و پس از مشاهده بازگشت سرمایه، بودجه را افزایش دهید.
+            </div>
+          </div>
+          
+          <div class="faq-item">
+            <div class="faq-header">
+              روند طراحی وب‌سایت چگونه است؟
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="faq-body">
+              فرآیند ما شامل ۵ مرحله اصلی است: ۱. نیازسنجی، ۲. طراحی رابط کاربری (UI)، ۳. توسعه در وردپرس/المنتور، ۴. تست کیفیت و باگ‌گیری، ۵. راه‌اندازی و آموزش نهایی.
+            </div>
+          </div>
+          
+        </div>
       </div>
+      
     </div>
   </section>
 
@@ -140,7 +296,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <h4><span class="text-green">ارگانیکلی</span></h4>
+          <img src="logo-new22.png" alt="ارگانیکلی" style="height: 48px; margin-bottom: 20px;">
           <p>آژانس دیجیتال مارکتینگ ارگانیکلی، شریک قابل اعتماد شما در مسیر رشد دیجیتال کسب‌وکارتان.</p>
         </div>
         <div class="footer-col">
@@ -162,27 +318,19 @@
             <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
             <span>info@organicly.ir</span>
           </div>
-          <div class="footer-contact-item">
-            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>تهران</span>
-          </div>
         </div>
       </div>
       <div class="footer-bottom">
         <p>&copy; ۱۴۰۵ ارگانیکلی. تمامی حقوق محفوظ است.</p>
-        <div class="footer-social">
-          <a href="#" aria-label="تلگرام"><svg viewBox="0 0 24 24"><path d="M21.198 2.433a2.242 2.242 0 00-1.022.215l-16 8a2.25 2.25 0 00.08 4.043l3.762 1.17 1.74 5.22a1.5 1.5 0 002.33.77l2.4-1.8 3.92 2.9a2.25 2.25 0 003.48-1.12l3-14a2.25 2.25 0 00-2.648-2.584z"/></svg></a>
-          <a href="#" aria-label="اینستاگرام"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg></a>
-          <a href="#" aria-label="واتساپ"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg></a>
-        </div>
       </div>
     </div>
   </footer>
 
   <script>
     window.addEventListener('scroll', () => {
-      document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+      document.getElementById('header').classList.toggle('scrolled', window.scrollY > 20);
     });
+
     const hamburger = document.getElementById('hamburger');
     const mobileNav = document.getElementById('mobileNav');
     hamburger.addEventListener('click', () => {
@@ -190,30 +338,16 @@
       mobileNav.classList.toggle('active');
       document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
     });
-    mobileNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        hamburger.classList.remove('active');
-        mobileNav.classList.remove('active');
-        document.body.style.overflow = '';
+    
+    // FAQ Accordion
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+      item.querySelector('.faq-header').addEventListener('click', () => {
+        const isActive = item.classList.contains('active');
+        faqItems.forEach(i => i.classList.remove('active'));
+        if (!isActive) item.classList.add('active');
       });
     });
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.fade-in, .slide-right, .slide-left').forEach(el => observer.observe(el));
-
-    function handleSubmit(e) {
-      e.preventDefault();
-      const form = e.target;
-      const name = form.name.value;
-      const email = form.email.value;
-      const phone = form.phone.value;
-      const service = form.service.value;
-      const message = form.message.value;
-
-      const text = `سلام، من ${name}%0Aایمیل: ${email}%0Aتلفن: ${phone}%0Aخدمت: ${service}%0Aپیام: ${message}`;
-      window.open(`https://wa.me/989373325749?text=${text}`, '_blank');
-    }
   </script>
 </body>
 </html>

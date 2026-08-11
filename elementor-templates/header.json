@@ -1,0 +1,99 @@
+{
+  "version": "0.4",
+  "title": "Header",
+  "type": "header",
+  "content": [
+    {
+      "id": "hdr1000",
+      "elType": "container",
+      "settings": {
+        "content_width": "boxed",
+        "boxed_width": { "size": 1200, "unit": "px" },
+        "flex_direction": "row",
+        "flex_justify": "space-between",
+        "flex_align": "center",
+        "background_color": "transparent",
+        "padding": { "unit": "px", "top": "18", "right": "24", "bottom": "18", "left": "24", "isLinked": false },
+        "position": { "desktop": "full_width" },
+        "z_index": 1000
+      },
+      "elements": [
+        {
+          "id": "hdrlogo",
+          "elType": "container",
+          "settings": {
+            "content_width": "full_width",
+            "flex_direction": "row",
+            "flex_align": "center"
+          },
+          "elements": [
+            {
+              "id": "logoimg",
+              "elType": "widget",
+              "widgetType": "image",
+              "settings": {
+                "image": { "url": "logo-new11.png" },
+                "image_size": "full",
+                "width": { "size": 140, "unit": "px" }
+              }
+            }
+          ],
+          "isInner": true
+        },
+        {
+          "id": "hdrnav",
+          "elType": "container",
+          "settings": {
+            "content_width": "full_width",
+            "flex_direction": "row",
+            "flex_align": "center",
+            "gap": { "size": 36, "unit": "px" }
+          },
+          "elements": [
+            {
+              "id": "navmenu",
+              "elType": "widget",
+              "widgetType": "nav-menu",
+              "settings": {
+                "layout": "horizontal",
+                "pointer": "underline",
+                "typography_typography": "custom",
+                "typography_font_family": "Vazirmatn",
+                "typography_font_weight": "600",
+                "text_color": "#6B6B6B"
+              }
+            }
+          ],
+          "isInner": true
+        },
+        {
+          "id": "hdrbtn",
+          "elType": "container",
+          "settings": {
+            "content_width": "full_width",
+            "flex_direction": "row",
+            "flex_align": "center"
+          },
+          "elements": [
+            {
+              "id": "ctabtn",
+              "elType": "widget",
+              "widgetType": "button",
+              "settings": {
+                "text": "مشاوره رایگان",
+                "link": { "url": "#contact" },
+                "background_color": "#2E5A3B",
+                "button_text_color": "#FFFFFF",
+                "border_radius": { "unit": "px", "top": "50", "right": "50", "bottom": "50", "left": "50", "isLinked": true },
+                "button_typography_font_family": "Vazirmatn",
+                "button_typography_font_weight": "600"
+              }
+            }
+          ],
+          "isInner": true
+        }
+      ],
+      "isInner": false
+    }
+  ]
+}

@@ -83,6 +83,9 @@ class Organicly_Builder {
         $this->set_static_homepage($home_id);
         $this->set_astra_fullwidth();
 
+        // Also export native JSON templates for each section!
+        $this->export_json_templates();
+
         echo '<div style="max-width:600px;margin:60px auto;font-family:system-ui;text-align:center;">';
         echo '<h1 style="color:#0C8C7C;">✅ Site Built Successfully!</h1>';
         echo '<p>Global colors, fonts, header, footer, and all 4 pages are ready.</p>';
@@ -103,16 +106,15 @@ class Organicly_Builder {
        ============================================================ */
     private function setup_colors() {
         $this->colors = [
-            'primary'      => '#0C8C7C',
-            'secondary'    => '#0A7270',
-            'dark'         => '#1D1D1B',
-            'bg_dark'      => '#0B0F0D',
-            'bg_card'      => '#111916',
+            'primary'      => '#2E5A3B',
+            'secondary'    => '#9CAF88',
+            'light'        => '#E8F2EA',
+            'dark'         => '#1E2923',
+            'bg_main'      => '#F8FAF9',
+            'bg_card'      => '#FFFFFF',
             'white'        => '#FFFFFF',
-            'gold'         => '#E0A526',
-            'gray'         => '#9CA3AF',
-            'gray_light'   => '#D1D5DB',
-            'border'       => '#1A2420',
+            'gray'         => '#6B6B6B',
+            'border_light' => 'rgba(46, 90, 59, 0.1)',
         ];
 
         $existing = get_option('elementor_colors', []);
@@ -158,6 +160,37 @@ class Organicly_Builder {
             }
         }
         update_option('elementor_fonts', $final);
+    }
+
+    /* ============================================================
+       EXPORT JSON TEMPLATES
+       ============================================================ */
+    private function export_json_templates() {
+        $export_dir = WP_PLUGIN_DIR . '/organicly-builder/elementor-templates/';
+        if (!file_exists($export_dir)) {
+            mkdir($export_dir, 0755, true);
+        }
+
+        // We re-generate the elements arrays without creating posts
+        $templates = [
+            'header.json' => ['title' => 'Header', 'type' => 'header', 'content' => $this->get_header_content()],
+            'footer.json' => ['title' => 'Footer', 'type' => 'footer', 'content' => $this->get_footer_content()],
+            'hero-section.json' => ['title' => 'Hero Section', 'type' => 'section', 'content' => $this->get_home_hero_content()],
+            'roi-calculator.json' => ['title' => 'ROI Calculator', 'type' => 'section', 'content' => $this->get_roi_calc_content()],
+            'services-grid.json' => ['title' => 'Services Grid', 'type' => 'section', 'content' => $this->get_services_grid_content()],
+            'workflow-stepper.json' => ['title' => 'Workflow Stepper', 'type' => 'section', 'content' => $this->get_workflow_stepper_content()],
+            'testimonials-section.json' => ['title' => 'Testimonials Section', 'type' => 'section', 'content' => $this->get_testimonials_content()],
+        ];
+
+        foreach ($templates as $filename => $data) {
+            $json = wp_json_encode([
+                'version' => '0.4',
+                'title' => $data['title'],
+                'type' => $data['type'],
+                'content' => $data['content']
+            ], JSON_PRETTY_PRINT);
+            file_put_contents($export_dir . $filename, $json);
+        }
     }
 
     /* ============================================================
@@ -229,7 +262,7 @@ class Organicly_Builder {
     /* ============================================================
        HEADER TEMPLATE
        ============================================================ */
-    private function create_header() {
+    private function get_header_content() {
         $logo_url = $this->get_logo_url();
 
         $nav_items = [
@@ -239,7 +272,6 @@ class Organicly_Builder {
             ['text' => 'تماس با ما', 'link' => '{{link}}'],
         ];
 
-        // Build nav menu items for Elementor nav-menu widget
         $nav_links = [];
         foreach ($nav_items as $item) {
             $nav_links[] = [
@@ -249,7 +281,7 @@ class Organicly_Builder {
             ];
         }
 
-        $content = [
+        return [
             // Main header container
             $this->make_container([
                 'content_width'     => 'boxed',
@@ -334,7 +366,10 @@ class Organicly_Builder {
                 ]),
             ]),
         ];
+    }
 
+    private function create_header() {
+        $content = $this->get_header_content();
         $post_id = $this->create_elementor_post('Header', 'publish', $content);
         return $post_id;
     }
@@ -342,8 +377,8 @@ class Organicly_Builder {
     /* ============================================================
        FOOTER TEMPLATE
        ============================================================ */
-    private function create_footer() {
-        $content = [
+    private function get_footer_content() {
+        return [
             // Main footer container
             $this->make_container([
                 'background_color'  => '#060907',
@@ -513,9 +548,9 @@ class Organicly_Builder {
     /* ============================================================
        HOMEPAGE
        ============================================================ */
-    private function create_homepage() {
-        $content = [
-            // ===== HERO SECTION =====
+    private function get_home_hero_content() {
+        return [
+            // HOMEPAGE HERO SECTION
             $this->make_container([
                 'background_background'   => 'classic',
                 'background_color'        => '#0B0F0D',
